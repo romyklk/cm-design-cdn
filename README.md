@@ -1,7 +1,7 @@
 # CM-DESIGN — CDN Distribution
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.2.0-blue?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.3.0-blue?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License">
   <img src="https://img.shields.io/badge/CSS_Framework-Church_Manager-purple?style=flat-square" alt="CM-DESIGN">
 </p>
@@ -107,8 +107,8 @@ Copiez-collez ce template HTML pour commencer immédiatement :
 
 | Fichier             | Usage                        | Taille          | Gzip           | Brotli         |
 | ------------------- | ---------------------------- | --------------- | -------------- | -------------- |
-| `cm-design.min.css` | **Production** — CSS minifié | 236.2 KB | 35.1 KB | 29.6 KB |
-| `cm-design.css`     | Développement — CSS lisible  | 289.4 KB     | —              | —              |
+| `cm-design.min.css` | **Production** — CSS minifié | 240.1 KB | 35.8 KB | 30.3 KB |
+| `cm-design.css`     | Développement — CSS lisible  | 293.9 KB     | —              | —              |
 | `cm-design.min.js`  | **Production** — JS minifié  | 4.2 KB  | 1.5 KB  | 1.3 KB  |
 | `cm-design.js`      | Développement — JS lisible   | 8.8 KB      | —              | —              |
 

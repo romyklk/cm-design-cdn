@@ -6344,16 +6344,28 @@ tr:hover .data-table__row-actions {
   background: var(--cm-surface-secondary);
 }
 
-.form-card--collapsible .form-card__header {
+.form-card--collapsible > .form-card__header {
   cursor: pointer;
   user-select: none;
+  background: color-mix(in srgb, var(--cm-primary) 6%, transparent);
 }
-.form-card--collapsible .form-card__header:hover {
-  background: var(--cm-surface-secondary);
+.form-card--collapsible > .form-card__header:hover {
+  background: color-mix(in srgb, var(--cm-primary) 10%, transparent);
+}
+.form-card--collapsible > summary.form-card__header {
+  display: flex;
+  list-style: none;
+}
+.form-card--collapsible > summary.form-card__header::-webkit-details-marker {
+  display: none;
 }
 .form-card--collapsible .form-card__collapse-icon {
   margin-left: auto;
+  color: var(--cm-muted-color);
   transition: transform 0.2s;
+}
+.form-card--collapsible[open] > summary .form-card__collapse-icon {
+  transform: rotate(180deg);
 }
 .form-card--collapsible.form-card--collapsed .form-card__body,
 .form-card--collapsible.form-card--collapsed .form-card__footer {
@@ -6361,6 +6373,20 @@ tr:hover .data-table__row-actions {
 }
 .form-card--collapsible.form-card--collapsed .form-card__collapse-icon {
   transform: rotate(-90deg);
+}
+
+.form-card--header-muted > .form-card__header {
+  background: var(--cm-surface-secondary);
+}
+.form-card--header-muted > .form-card__header:hover {
+  background: color-mix(in srgb, var(--cm-body-color) 8%, transparent);
+}
+
+.form-card--header-plain > .form-card__header {
+  background: var(--cm-card-bg);
+}
+.form-card--header-plain > .form-card__header:hover {
+  background: var(--cm-surface-secondary);
 }
 
 .pagination {

@@ -228,6 +228,36 @@
         _trapFocus(modal);
     });
 
+    // ── File upload (.file-upload) ──────────────────────────────────────────
+    // Fills .file-upload__filename on selection and mirrors the native
+    // drag-and-drop with an .is-dragover visual state. The native input
+    // keeps selection and submission: this is presentation only.
+    document.addEventListener('change', function (e) {
+        const input = e.target.closest ? e.target.closest('.file-upload__input') : null;
+        if (!input) return;
+        const zone = input.closest('.file-upload');
+        if (!zone) return;
+        const file = input.files && input.files[0];
+        zone.classList.toggle('has-file', !!file);
+        const nameEl = zone.querySelector('.file-upload__filename');
+        if (nameEl) nameEl.textContent = file ? file.name : '';
+    });
+
+    ['dragenter', 'dragover'].forEach(function (type) {
+        document.addEventListener(type, function (e) {
+            const zone = e.target.closest ? e.target.closest('.file-upload') : null;
+            if (zone) zone.classList.add('is-dragover');
+        });
+    });
+
+    ['dragleave', 'drop'].forEach(function (type) {
+        document.addEventListener(type, function (e) {
+            const zone = e.target.closest ? e.target.closest('.file-upload') : null;
+            if (zone && (type === 'drop' || !zone.contains(e.relatedTarget))) {
+                zone.classList.remove('is-dragover');
+            }
+        });
+    });
     // ── Signature pad (.signature-pad) ──────────────────────────────────────
     // Thin API over the Signature Pad library (MIT, dist/signature-pad.min.js,
     // loaded separately as window.SignaturePad). Handles hi-DPI sizing and

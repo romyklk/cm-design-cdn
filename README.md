@@ -107,10 +107,10 @@ Copiez-collez ce template HTML pour commencer immédiatement :
 
 | Fichier             | Usage                        | Taille          | Gzip           | Brotli         |
 | ------------------- | ---------------------------- | --------------- | -------------- | -------------- |
-| `cm-design.min.css` | **Production** — CSS minifié | 241.6 KB | 36.1 KB | 30.5 KB |
-| `cm-design.css`     | Développement — CSS lisible  | 295.7 KB     | —              | —              |
-| `cm-design.min.js`  | **Production** — JS minifié  | 5.5 KB  | 2.0 KB  | 1.8 KB  |
-| `cm-design.js`      | Développement — JS lisible   | 13.1 KB      | —              | —              |
+| `cm-design.min.css` | **Production** — CSS minifié | 243.0 KB | 36.3 KB | 30.8 KB |
+| `cm-design.css`     | Développement — CSS lisible  | 297.3 KB     | —              | —              |
+| `cm-design.min.js`  | **Production** — JS minifié  | 6.2 KB  | 2.2 KB  | 2.0 KB  |
+| `cm-design.js`      | Développement — JS lisible   | 14.6 KB      | —              | —              |
 
 ---
 

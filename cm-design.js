@@ -355,4 +355,49 @@
         }
     });
 
+    // ── Number input guard ───────────────────────────────────────────────────
+    // Default behaviour for every <input type="number">, ported from Church
+    // Manager's Stimulus `number-input` controller so applications no longer
+    // duplicate it field by field:
+    //  - letters are refused on typing, pasting and dropping, including the
+    //    exponent "e" / "E" of the 1e3 notation;
+    //  - an invalid transfer is refused whole: pasting "12abc34" keeps the
+    //    previous value, it never becomes "1234";
+    //  - digits, decimal separators ("." or ",") and spaces stay allowed;
+    //  - a leading minus stays allowed only when the field accepts negative
+    //    values (no `min` attribute, or `min` below zero);
+    //  - deletion, selection, caret moves and keyboard shortcuts are never
+    //    inspected (only "insert*" input types are), and <input type="tel">
+    //    (phone fields) is out of scope.
+    // The server stays the only judge of the submitted value. Listeners are
+    // delegated in capture phase so fields added later are covered too.
+    function _numberGuardAccepts(input, text) {
+        const allowsNegative = '' === input.min || parseFloat(input.min) < 0;
+        return (allowsNegative ? /^-?[\d.,\s]*$/ : /^[\d.,\s]*$/).test(text);
+    }
+
+    function _isNumberInput(el) {
+        return el instanceof HTMLInputElement && 'number' === el.type;
+    }
+
+    document.addEventListener('beforeinput', function (e) {
+        if (!_isNumberInput(e.target)) return;
+        if (!e.inputType || 0 !== e.inputType.indexOf('insert')) return;
+        const text = null !== e.data && undefined !== e.data
+            ? e.data
+            : (e.dataTransfer ? e.dataTransfer.getData('text/plain') : null);
+        if (null !== text && !_numberGuardAccepts(e.target, text)) e.preventDefault();
+    }, true);
+
+    // paste / drop: same check on the transferred text, for browsers that do
+    // not forward it to beforeinput.
+    ['paste', 'drop'].forEach(function (type) {
+        document.addEventListener(type, function (e) {
+            if (!_isNumberInput(e.target)) return;
+            const data = e.clipboardData || e.dataTransfer;
+            const text = data ? data.getData('text/plain') : '';
+            if (!_numberGuardAccepts(e.target, text)) e.preventDefault();
+        }, true);
+    });
+
 })();

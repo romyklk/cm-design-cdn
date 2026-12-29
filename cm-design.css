@@ -81,6 +81,16 @@ h6 {
     scroll-behavior: auto !important;
   }
 }
+input[type=number] {
+  appearance: textfield;
+}
+
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
 @keyframes reveal-fade {
   from {
     opacity: 0;
@@ -3885,6 +3895,42 @@ input::-webkit-datetime-edit-year-field {
     flex-wrap: nowrap !important;
   }
 }
+.identity-cell {
+  min-width: 0;
+}
+
+.identity-cell__name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cm-heading-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.identity-cell__last {
+  text-transform: uppercase;
+}
+
+.identity-cell__first {
+  font-weight: 400;
+  color: var(--cm-text-muted);
+  text-transform: capitalize;
+}
+
+.identity-cell__sub {
+  font-size: 0.75rem;
+  color: var(--cm-muted-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.identity-cell--sm .identity-cell__name {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
 .search-select {
   position: relative;
 }
@@ -3975,6 +4021,11 @@ input::-webkit-datetime-edit-year-field {
   background: none;
 }
 
+.search-select-option.is-selected {
+  background: color-mix(in srgb, var(--cm-secondary) 10%, transparent);
+  font-weight: 600;
+}
+
 .search-select-option--disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -3988,6 +4039,18 @@ input::-webkit-datetime-edit-year-field {
   top: 0;
   padding: 0.5rem 0.75rem 0.25rem;
   background: var(--cm-card-bg);
+}
+
+.select-simple {
+  position: relative;
+}
+
+.select-simple__trigger {
+  width: 100%;
+  text-align: start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .modal-backdrop {
@@ -5813,6 +5876,30 @@ tr:hover .data-table__row-actions {
   text-align: center;
 }
 
+@media (max-width: 575.98px) {
+  .data-table--fit {
+    min-width: 0;
+  }
+  .data-table--fit thead th,
+  .data-table--fit tbody td {
+    padding: 0.375rem 0.5rem;
+  }
+  .data-table--fit .data-table__col-squeeze {
+    max-width: 0;
+    overflow: hidden;
+  }
+  .data-table--fit th.data-table__col-min,
+  .data-table--fit td.data-table__col-min {
+    width: 1px;
+  }
+  .data-table--fit td.data-table__col-min .data-table__row-actions {
+    justify-content: flex-end;
+  }
+  .data-table--fit .avatar-text {
+    min-width: 0;
+    overflow: hidden;
+  }
+}
 .profile-card {
   background: var(--cm-card-bg);
   border: 1px solid var(--cm-card-border);

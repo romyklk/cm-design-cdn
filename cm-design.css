@@ -3467,6 +3467,61 @@ input::-webkit-datetime-edit-year-field {
   padding: 0;
 }
 
+.signature-pad {
+  position: relative;
+  width: 100%;
+  background: #FFF;
+  border: 1px solid var(--cm-border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 3/1;
+  touch-action: none;
+}
+
+.signature-pad__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.signature-pad__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  color: var(--cm-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.signature-pad.has-drawing .signature-pad__placeholder {
+  display: none;
+}
+
+.signature-pad__guideline {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 26%;
+  border-bottom: 1px dashed #D1D5DB;
+  pointer-events: none;
+}
+
+.signature-pad__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: nowrap;
+  margin-top: 1rem;
+}
+
 .alert {
   position: relative;
   display: flex;

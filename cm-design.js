@@ -228,6 +228,94 @@
         _trapFocus(modal);
     });
 
+    // ── Signature pad (.signature-pad) ──────────────────────────────────────
+    // Thin API over the Signature Pad library (MIT, dist/signature-pad.min.js,
+    // loaded separately as window.SignaturePad). Handles hi-DPI sizing and
+    // keeps the drawing through resize and orientation changes; each screen
+    // reads the PNG with toDataURL() and applies its own storage rules.
+    //
+    //   const pad = CMSignaturePad.create(canvasEl);
+    //   pad.onChange(() => confirmBtn.disabled = pad.isEmpty());
+    //   confirmBtn.onclick = () => use(pad.toDataURL());
+    window.CMSignaturePad = {
+        /**
+         * Attach Signature Pad to a canvas.
+         * @param {HTMLCanvasElement} canvas
+         * @param {Object} [options]  passed through to SignaturePad
+         * @returns {Object|null} API, or null when the library is missing
+         */
+        create: function (canvas, options) {
+            if (!window.SignaturePad || !canvas) return null;
+            // Default stroke ~20% thinner than the library's 0.5-2.5 range,
+            // keeping the natural velocity-based variation. strokeScale is
+            // the single visible knob: it scales the whole range at once
+            // (explicit minWidth/maxWidth in options still win).
+            const scale = (options && options.strokeScale) || 1;
+            const opts = Object.assign({ minWidth: 0.4 * scale, maxWidth: 2 * scale }, options || {});
+            delete opts.strokeScale;
+            const pad = new window.SignaturePad(canvas, opts);
+            const host = canvas.closest('.signature-pad');
+
+            // .has-drawing drives the placeholder visibility in CSS.
+            function syncDrawing() {
+                if (host) host.classList.toggle('has-drawing', !pad.isEmpty());
+            }
+            pad.addEventListener('beginStroke', function () {
+                if (host) host.classList.add('has-drawing');
+            });
+
+            function resize() {
+                if (!canvas.offsetWidth) return; // hidden (e.g. closed popover)
+                const ratio = Math.max(window.devicePixelRatio || 1, 1);
+                const data = pad.toData();
+                canvas.width = canvas.offsetWidth * ratio;
+                canvas.height = canvas.offsetHeight * ratio;
+                canvas.getContext('2d').scale(ratio, ratio);
+                pad.fromData(data); // keep strokes through rotation / resize
+                syncDrawing();
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            return {
+                pad: pad,
+                resize: resize,
+                clear: function () { pad.clear(); syncDrawing(); },
+                isEmpty: function () { return pad.isEmpty(); },
+                // PNG keeps the transparent background; JPEG cannot carry
+                // one, so the strokes are composited on white first.
+                toDataURL: function (type) {
+                    if ('image/jpeg' === type) {
+                        const out = document.createElement('canvas');
+                        out.width = canvas.width;
+                        out.height = canvas.height;
+                        const c = out.getContext('2d');
+                        c.fillStyle = '#fff';
+                        c.fillRect(0, 0, out.width, out.height);
+                        c.drawImage(canvas, 0, 0);
+                        return out.toDataURL('image/jpeg', 0.92);
+                    }
+                    return pad.toDataURL('image/png');
+                },
+                // Strokes only: placeholder and guideline live outside the
+                // canvas. Leaves the pad, and any open dialog, untouched.
+                download: function (type, filename) {
+                    const a = document.createElement('a');
+                    a.href = this.toDataURL(type);
+                    a.download = filename || ('image/jpeg' === type ? 'signature.jpg' : 'signature.png');
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                },
+                onChange: function (cb) { pad.addEventListener('endStroke', cb); },
+                destroy: function () {
+                    window.removeEventListener('resize', resize);
+                    pad.off();
+                }
+            };
+        }
+    };
+
     // ── Scrollable region keyboard access (WCAG 2.1 SC 2.1.1) ───────────────
     // Inject tabindex="0" on <pre> and .table-responsive so keyboard users
     // can scroll them without a pointing device.
